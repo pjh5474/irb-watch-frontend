@@ -1326,7 +1326,7 @@
       "resetPassword": "Reset password",
       "newTempPassword": "New temporary password",
       "setPassword": "Set",
-      "passwordReset": "Temporary password set for {email}. Hand it over directly.",
+      "passwordReset": "Temporary password set for {email}. Hand it over directly. Devices already signed in are signed out within an hour; to block sign-in at once, use Delete (login blocked).",
       "prev": "Previous",
       "next": "Next",
       "range": "{from}–{to} of {total}"

@@ -215,6 +215,8 @@ function UserRow({ user, orgs, onChanged }: { user: AdminUser; orgs: Organizatio
   const action = useSingleFlight();
   const [message, setMessage] = useState<Message>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [resetting, setResetting] = useState(false);
+  const [newPassword, setNewPassword] = useState("");
   const [target, setTarget] = useState("");
   const deleted = user.deleted_at !== null;
   const others = orgs.filter((o) => o.id !== user.organization_id);
@@ -276,6 +278,11 @@ function UserRow({ user, orgs, onChanged }: { user: AdminUser; orgs: Organizatio
             </Button>
           </>
         )}
+        {!deleted && !resetting && (
+          <Button size="sm" variant="outline" disabled={action.busy} onClick={() => setResetting(true)}>
+            {t("users.resetPassword")}
+          </Button>
+        )}
         {deleted && (
           <Button size="sm" variant="outline" disabled={action.busy} onClick={() => act(() => usersApi.restore(user.id), t("users.restored"))}>
             {t("users.restore")}
@@ -314,6 +321,39 @@ function UserRow({ user, orgs, onChanged }: { user: AdminUser; orgs: Organizatio
           </span>
         )}
       </div>
+      {!deleted && resetting && (
+        <form
+          className="flex flex-wrap items-center gap-1"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (newPassword.length < MIN_PASSWORD) return setMessage({ kind: "error", text: t("users.shortPassword", { n: MIN_PASSWORD }) });
+            return act(async () => {
+              await usersApi.resetPassword(user.id, newPassword);
+              setNewPassword("");
+              setResetting(false);
+            }, t("users.passwordReset", { email: user.email ?? user.id }));
+          }}
+        >
+          <label className="sr-only" htmlFor={`user-reset-${user.id}`}>
+            {t("users.newTempPassword")}
+          </label>
+          <input
+            id={`user-reset-${user.id}`}
+            type="password"
+            autoComplete="new-password"
+            className="rounded border px-2 py-1"
+            placeholder={t("users.newTempPassword")}
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+          />
+          <Button size="sm" type="submit" disabled={action.busy}>
+            {t("users.setPassword")}
+          </Button>
+          <Button size="sm" variant="outline" type="button" onClick={() => { setResetting(false); setNewPassword(""); }}>
+            {t("users.cancel")}
+          </Button>
+        </form>
+      )}
       <Note message={message} />
     </li>
   );

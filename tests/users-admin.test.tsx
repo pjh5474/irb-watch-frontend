@@ -69,6 +69,10 @@ vi.mock("@/lib/api/users", async () => {
         state.calls.push(["restore", id]);
         return USER;
       },
+      resetPassword: async (id: string, password: string) => {
+        state.calls.push(["password", id, password]);
+        return USER;
+      },
       move: async (id: string, org: string) => {
         state.calls.push(["move", id, org]);
         return USER;
@@ -159,6 +163,22 @@ describe("UserAdmin", () => {
     fireEvent.click(within(list).getByRole("button", { name: "Confirm delete" }));
     await within(list).findByText(/login is blocked/);
     expect(state.calls).toEqual([["remove", "u1"]]);
+  });
+
+  it("sets a temporary password: too short is refused before any call, then set and the field cleared", async () => {
+    wrap(<UserAdmin />);
+    const list = (await screen.findByRole("heading", { name: "All users" })).closest("section") as HTMLElement;
+    fireEvent.click(await within(list).findByRole("button", { name: "Reset password" }));
+    const field = within(list).getByLabelText("New temporary password") as HTMLInputElement;
+    fireEvent.change(field, { target: { value: "short" } });
+    fireEvent.click(within(list).getByRole("button", { name: "Set" }));
+    await within(list).findByText(/at least 8/);
+    expect(state.calls).toEqual([]);
+    fireEvent.change(field, { target: { value: "temporary-pass-9" } });
+    fireEvent.click(within(list).getByRole("button", { name: "Set" }));
+    await within(list).findByText(/Temporary password set for a@example.com/);
+    expect(state.calls).toEqual([["password", "u1", "temporary-pass-9"]]);
+    expect(within(list).queryByLabelText("New temporary password")).toBeNull();
   });
 
   it("changes role and moves organization", async () => {

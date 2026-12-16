@@ -38,6 +38,9 @@ export const usersApi = {
   setRole: (id: string, role: "user" | "admin") => apiFetch<AdminUser>(`/admin/users/${id}/role`, json("PATCH", { role })),
   remove: (id: string) => apiFetch<AdminUser>(`/admin/users/${id}`, { method: "DELETE" }),
   restore: (id: string) => apiFetch<AdminUser>(`/admin/users/${id}/restore`, { method: "POST" }),
+  // Administrator-assisted recovery: a temporary password through Supabase's Admin API (server side), audited.
+  resetPassword: (id: string, password: string) =>
+    apiFetch<AdminUser>(`/admin/users/${id}/password`, json("POST", { password })),
   move: (id: string, organizationId: string) =>
     apiFetch<AdminUser>(`/admin/users/${id}/organization`, json("PUT", { organization_id: organizationId })),
 };

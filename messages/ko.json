@@ -1323,6 +1323,10 @@
       "deletedDone": "삭제했습니다. 로그인이 막혔으며 언제든 복원할 수 있습니다.",
       "restore": "복원",
       "restored": "복원했습니다. 다시 로그인할 수 있습니다.",
+      "resetPassword": "임시 비밀번호 재설정",
+      "newTempPassword": "새 임시 비밀번호",
+      "setPassword": "설정",
+      "passwordReset": "{email}의 임시 비밀번호를 설정했습니다. 직접 전달하세요.",
       "prev": "이전",
       "next": "다음",
       "range": "{total}명 중 {from}–{to}"

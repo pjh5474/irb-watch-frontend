@@ -1323,6 +1323,10 @@
       "deletedDone": "Deleted: the login is blocked. Restore any time.",
       "restore": "Restore",
       "restored": "Restored: the user can sign in again.",
+      "resetPassword": "Reset password",
+      "newTempPassword": "New temporary password",
+      "setPassword": "Set",
+      "passwordReset": "Temporary password set for {email}. Hand it over directly.",
       "prev": "Previous",
       "next": "Next",
       "range": "{from}–{to} of {total}"

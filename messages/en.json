@@ -1326,7 +1326,7 @@
       "resetPassword": "Reset password",
       "newTempPassword": "New temporary password",
       "setPassword": "Set",
-      "passwordReset": "Temporary password set for {email}. Hand it over directly. Devices already signed in are signed out within an hour. Delete (login blocked) stops new sign-ins and session renewal at once; access already issued lasts up to an hour.",
+      "passwordReset": "Temporary password set for {email}. Hand it over directly. Devices already signed in are signed out within an hour. Delete (login blocked) stops new sign-ins, session renewal and IRB Watch server features at once. A token already issued stays valid for up to an hour, so for a linked Mira account also remove the Mira membership.",
       "prev": "Previous",
       "next": "Next",
       "range": "{from}–{to} of {total}"
